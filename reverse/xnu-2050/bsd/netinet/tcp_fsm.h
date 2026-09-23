@@ -1,0 +1,74 @@
+
+
+#ifndef _NETINET_TCP_FSM_H_
+#define _NETINET_TCP_FSM_H_
+#include <sys/appleapiopts.h>
+
+#define	TCP_NSTATES	11
+
+#define	TCPS_CLOSED		0	
+#define	TCPS_LISTEN		1	
+#define	TCPS_SYN_SENT		2	
+#define	TCPS_SYN_RECEIVED	3	
+
+#define	TCPS_ESTABLISHED	4	
+#define	TCPS_CLOSE_WAIT		5	
+
+#define	TCPS_FIN_WAIT_1		6	
+#define	TCPS_CLOSING		7	
+#define	TCPS_LAST_ACK		8	
+
+#define	TCPS_FIN_WAIT_2		9	
+#define	TCPS_TIME_WAIT		10	
+
+#define	TCP6_NSTATES		TCP_NSTATES
+#define	TCP6S_CLOSED		TCPS_CLOSED
+#define	TCP6S_LISTEN		TCPS_LISTEN
+#define	TCP6S_SYN_SENT		TCPS_SYN_SENT
+#define	TCP6S_SYN_RECEIVED	TCPS_SYN_RECEIVED
+#define	TCP6S_ESTABLISHED	TCPS_ESTABLISHED
+#define	TCP6S_CLOSE_WAIT	TCPS_CLOSE_WAIT
+#define	TCP6S_FIN_WAIT_1	TCPS_FIN_WAIT_1
+#define	TCP6S_CLOSING		TCPS_CLOSING
+#define	TCP6S_LAST_ACK		TCPS_LAST_ACK
+#define	TCP6S_FIN_WAIT_2	TCPS_FIN_WAIT_2
+#define	TCP6S_TIME_WAIT		TCPS_TIME_WAIT
+
+#define	TCPS_HAVERCVDSYN(s)	((s) >= TCPS_SYN_RECEIVED)
+#define	TCPS_HAVEESTABLISHED(s)	((s) >= TCPS_ESTABLISHED)
+#define	TCPS_HAVERCVDFIN(s)	((s) >= TCPS_TIME_WAIT)
+
+#ifdef KERNEL_PRIVATE
+#ifdef	TCPOUTFLAGS
+
+static u_char	tcp_outflags[TCP_NSTATES] = {
+	TH_RST|TH_ACK,		
+	0,			
+	TH_SYN,			
+	TH_SYN|TH_ACK,		
+	TH_ACK,			
+	TH_ACK,			
+	TH_FIN|TH_ACK,		
+	TH_FIN|TH_ACK,		
+	TH_FIN|TH_ACK,		
+	TH_ACK,			
+	TH_ACK,			
+};	
+#endif
+#endif 
+
+#if KPROF
+#ifdef KERNEL_PRIVATE
+int	tcp_acounts[TCP_NSTATES][PRU_NREQ];
+#endif 
+#endif
+
+#ifdef	TCPSTATES
+char *tcpstates[] = {
+	"CLOSED",	"LISTEN",	"SYN_SENT",	"SYN_RCVD",
+	"ESTABLISHED",	"CLOSE_WAIT",	"FIN_WAIT_1",	"CLOSING",
+	"LAST_ACK",	"FIN_WAIT_2",	"TIME_WAIT"
+};
+#endif
+
+#endif

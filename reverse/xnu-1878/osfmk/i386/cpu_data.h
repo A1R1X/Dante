@@ -1,0 +1,341 @@
+
+
+#ifndef	I386_CPU_DATA
+#define I386_CPU_DATA
+
+#include <mach_assert.h>
+
+#include <kern/assert.h>
+#include <kern/kern_types.h>
+#include <kern/queue.h>
+#include <kern/processor.h>
+#include <kern/pms.h>
+#include <pexpert/pexpert.h>
+#include <mach/i386/thread_status.h>
+#include <mach/i386/vm_param.h>
+#include <i386/rtclock_protos.h>
+#include <i386/pmCPU.h>
+#include <i386/cpu_topology.h>
+
+#if CONFIG_VMX
+#include <i386/vmx/vmx_cpu.h>
+#endif
+
+#include <machine/pal_routines.h>
+
+struct cpu_cons_buffer;
+struct cpu_desc_table;
+struct mca_state;
+
+typedef struct rtclock_timer {
+	mpqueue_head_t		queue;
+	uint64_t		deadline;
+	uint64_t		when_set;
+	boolean_t		has_expired;
+} rtclock_timer_t;
+
+#if defined(__i386__)
+
+typedef struct {
+	struct i386_tss         *cdi_ktss;
+#if    MACH_KDB
+	struct i386_tss         *cdi_dbtss;
+#endif 
+	struct __attribute__((packed)) {
+		uint16_t size;
+		struct fake_descriptor *ptr;
+	} cdi_gdt, cdi_idt;
+	struct fake_descriptor	*cdi_ldt;
+	vm_offset_t				cdi_sstk;
+} cpu_desc_index_t;
+
+typedef enum {
+	TASK_MAP_32BIT,			 
+	TASK_MAP_64BIT,			 
+	TASK_MAP_64BIT_SHARED		
+} task_map_t;
+
+#elif defined(__x86_64__)
+
+typedef struct {
+	struct x86_64_tss		*cdi_ktss;
+#if    MACH_KDB
+	struct x86_64_tss		*cdi_dbtss;
+#endif 
+	struct __attribute__((packed)) {
+		uint16_t size;
+		void *ptr;
+	} cdi_gdt, cdi_idt;
+	struct fake_descriptor	*cdi_ldt;
+	vm_offset_t				cdi_sstk;
+} cpu_desc_index_t;
+
+typedef enum {
+	TASK_MAP_32BIT,			 
+	TASK_MAP_64BIT,			 
+} task_map_t;
+
+#else
+#error Unsupported architecture
+#endif
+
+typedef struct {
+	addr64_t	cu_isf;		
+	uint64_t	cu_tmp;			
+	addr64_t	cu_user_gs_base;
+} cpu_uber_t;
+
+typedef	uint16_t	pcid_t;
+typedef	uint8_t		pcid_ref_t;
+
+typedef struct cpu_data
+{
+	struct pal_cpu_data	cpu_pal_data;		
+#define				cpu_pd cpu_pal_data	
+	struct cpu_data		*cpu_this;		
+	thread_t		cpu_active_thread;
+	int			cpu_preemption_level;
+	int			cpu_number;		
+	void			*cpu_int_state;		
+	vm_offset_t		cpu_active_stack;	
+	vm_offset_t		cpu_kernel_stack;	
+	vm_offset_t		cpu_int_stack_top;
+	int			cpu_interrupt_level;
+	int			cpu_phys_number;	
+	cpu_id_t		cpu_id;			
+	int			cpu_signals;		
+	int			cpu_prior_signals;	
+
+	int			cpu_mcount_off;		
+	ast_t			cpu_pending_ast;
+	int			cpu_type;
+	int			cpu_subtype;
+	int			cpu_threadtype;
+	int			cpu_running;
+	rtclock_timer_t		rtclock_timer;
+	boolean_t		cpu_is64bit;
+	volatile addr64_t	cpu_active_cr3 __attribute((aligned(64)));
+	union {
+		volatile uint32_t cpu_tlb_invalid;
+		struct {
+			volatile uint16_t cpu_tlb_invalid_local;
+			volatile uint16_t cpu_tlb_invalid_global;
+		};
+	};
+	volatile task_map_t	cpu_task_map;
+	volatile addr64_t	cpu_task_cr3;
+	addr64_t		cpu_kernel_cr3;
+	cpu_uber_t		cpu_uber;
+	void			*cpu_chud;
+	void			*cpu_console_buf;
+	struct x86_lcpu		lcpu;
+	struct processor	*cpu_processor;
+#if NCOPY_WINDOWS > 0
+	struct cpu_pmap		*cpu_pmap;
+#endif
+	struct cpu_desc_table	*cpu_desc_tablep;
+	struct fake_descriptor	*cpu_ldtp;
+	cpu_desc_index_t	cpu_desc_index;
+	int			cpu_ldt;
+#ifdef MACH_KDB
+	
+	int			cpu_db_pass_thru;
+	vm_offset_t		cpu_db_stacks;
+	void			*cpu_kdb_saved_state;
+	spl_t			cpu_kdb_saved_ipl;
+	int			cpu_kdb_is_slave;
+	int			cpu_kdb_active;
+#endif 
+	boolean_t		cpu_iflag;
+	boolean_t		cpu_boot_complete;
+	int			cpu_hibernate;
+#if NCOPY_WINDOWS > 0
+	vm_offset_t		cpu_copywindow_base;
+	uint64_t		*cpu_copywindow_pdp;
+
+	vm_offset_t		cpu_physwindow_base;
+	uint64_t		*cpu_physwindow_ptep;
+#endif
+	void 			*cpu_hi_iss;
+
+#define HWINTCNT_SIZE 256
+	uint32_t		cpu_hwIntCnt[HWINTCNT_SIZE];	
+	uint64_t		cpu_dr7; 
+	uint64_t		cpu_int_event_time;	
+#if CONFIG_VMX
+	vmx_cpu_t		cpu_vmx;		
+#endif
+#if CONFIG_MCA
+	struct mca_state	*cpu_mca_state;		
+#endif
+	uint64_t		cpu_uber_arg_store;	
+
+	uint64_t		cpu_uber_arg_store_valid; 
+
+	pal_rtc_nanotime_t	*cpu_nanotime;		
+	thread_t		csw_old_thread;
+	thread_t		csw_new_thread;
+#if	defined(__x86_64__)
+	uint32_t		cpu_pmap_pcid_enabled;
+	pcid_t			cpu_active_pcid;
+	pcid_t			cpu_last_pcid;
+	volatile pcid_ref_t	*cpu_pmap_pcid_coherentp;
+	volatile pcid_ref_t	*cpu_pmap_pcid_coherentp_kernel;
+#define	PMAP_PCID_MAX_PCID      (0x1000)
+	pcid_t			cpu_pcid_free_hint;
+	pcid_ref_t		cpu_pcid_refcounts[PMAP_PCID_MAX_PCID];
+	pmap_t			cpu_pcid_last_pmap_dispatched[PMAP_PCID_MAX_PCID];
+#ifdef	PCID_STATS
+	uint64_t		cpu_pmap_pcid_flushes;
+	uint64_t		cpu_pmap_pcid_preserves;
+#endif
+#endif 
+	uint64_t                cpu_max_observed_int_latency;
+	int                     cpu_max_observed_int_latency_vector;
+	uint64_t		debugger_entry_time;
+	volatile boolean_t	cpu_NMI_acknowledged;
+	
+
+	uint32_t		cpu_nested_istack;
+	uint32_t		cpu_nested_istack_events;
+	x86_saved_state64_t	*cpu_fatal_trap_state;
+	x86_saved_state64_t	*cpu_post_fatal_trap_state;
+} cpu_data_t;
+
+extern cpu_data_t	*cpu_data_ptr[];  
+extern cpu_data_t	cpu_data_master;  
+
+#ifndef offsetof
+#define offsetof(TYPE,MEMBER) ((size_t) &((TYPE *)0)->MEMBER)
+#endif 
+#define CPU_DATA_GET(member,type)					\
+	type ret;							\
+	__asm__ volatile ("mov %%gs:%P1,%0"				\
+		: "=r" (ret)						\
+		: "i" (offsetof(cpu_data_t,member)));			\
+	return ret;
+
+#define CPU_DATA_GET_INDEX(member,index,type)	\
+	type ret;							\
+	__asm__ volatile ("mov %%gs:(%1),%0"				\
+		: "=r" (ret)						\
+		: "r" (offsetof(cpu_data_t,member[index])));			\
+	return ret;
+
+#define CPU_DATA_SET(member,value)					\
+	__asm__ volatile ("mov %0,%%gs:%P1"				\
+		:							\
+		: "r" (value), "i" (offsetof(cpu_data_t,member)));
+#define CPU_DATA_XCHG(member,value,type)				\
+	type ret;							\
+	__asm__ volatile ("xchg %0,%%gs:%P1"				\
+		: "=r" (ret)						\
+		: "i" (offsetof(cpu_data_t,member)), "0" (value));	\
+	return ret;
+
+static inline thread_t
+get_active_thread(void)
+{
+	CPU_DATA_GET(cpu_active_thread,thread_t)
+}
+#define current_thread_fast()		get_active_thread()
+#define current_thread()		current_thread_fast()
+
+static inline boolean_t
+get_is64bit(void)
+{
+	CPU_DATA_GET(cpu_is64bit, boolean_t)
+}
+#if CONFIG_YONAH
+#define cpu_mode_is64bit()		get_is64bit()
+#else
+#define cpu_mode_is64bit()		TRUE
+#endif
+
+static inline int
+get_preemption_level(void)
+{
+	CPU_DATA_GET(cpu_preemption_level,int)
+}
+static inline int
+get_interrupt_level(void)
+{
+	CPU_DATA_GET(cpu_interrupt_level,int)
+}
+static inline int
+get_cpu_number(void)
+{
+	CPU_DATA_GET(cpu_number,int)
+}
+static inline int
+get_cpu_phys_number(void)
+{
+	CPU_DATA_GET(cpu_phys_number,int)
+}
+
+static inline void
+disable_preemption(void)
+{
+	__asm__ volatile ("incl %%gs:%P0"
+			:
+			: "i" (offsetof(cpu_data_t, cpu_preemption_level)));
+}
+
+static inline void
+enable_preemption(void)
+{
+	assert(get_preemption_level() > 0);
+
+	__asm__ volatile ("decl %%gs:%P0		\n\t"
+			  "jne 1f			\n\t"
+			  "call _kernel_preempt_check	\n\t"
+			  "1:"
+			: 
+			: "i" (offsetof(cpu_data_t, cpu_preemption_level))
+			: "eax", "ecx", "edx", "cc", "memory");
+}
+
+static inline void
+enable_preemption_no_check(void)
+{
+	assert(get_preemption_level() > 0);
+
+	__asm__ volatile ("decl %%gs:%P0"
+			: 
+			: "i" (offsetof(cpu_data_t, cpu_preemption_level))
+			: "cc", "memory");
+}
+
+static inline void
+mp_disable_preemption(void)
+{
+	disable_preemption();
+}
+
+static inline void
+mp_enable_preemption(void)
+{
+	enable_preemption();
+}
+
+static inline void
+mp_enable_preemption_no_check(void)
+{
+	enable_preemption_no_check();
+}
+
+static inline cpu_data_t *
+current_cpu_datap(void)
+{
+	CPU_DATA_GET(cpu_this, cpu_data_t *);
+}
+
+static inline cpu_data_t *
+cpu_datap(int cpu)
+{
+	return cpu_data_ptr[cpu];
+}
+
+extern cpu_data_t *cpu_data_alloc(boolean_t is_boot_cpu);
+
+#endif	

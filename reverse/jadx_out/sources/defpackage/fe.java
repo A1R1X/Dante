@@ -1,0 +1,162 @@
+package defpackage;
+
+import java.util.LinkedHashMap;
+
+/* compiled from: r8-map-id-964a05699ffa2af3a11256f9362a078710f3d3b5aa2790094721d2d81d12ef58 */
+/* loaded from: classes.dex */
+public final class fe {
+    public static final vs b;
+    public static final c4 c;
+    public static final LinkedHashMap d;
+    public static final fe e;
+    public static final fe f;
+    public static final fe g;
+    public static final fe h;
+    public static final fe i;
+    public static final fe j;
+    public static final fe k;
+    public static final fe l;
+    public static final fe m;
+    public static final fe n;
+    public static final fe o;
+    public static final fe p;
+    public static final fe q;
+    public static final fe r;
+    public static final fe s;
+    public static final fe t;
+    public final String a;
+
+    static {
+        vs vsVar = new vs();
+        b = vsVar;
+        c = new c4(3);
+        d = new LinkedHashMap();
+        vs.e(vsVar, "SSL_RSA_WITH_NULL_MD5");
+        vs.e(vsVar, "SSL_RSA_WITH_NULL_SHA");
+        vs.e(vsVar, "SSL_RSA_EXPORT_WITH_RC4_40_MD5");
+        vs.e(vsVar, "SSL_RSA_WITH_RC4_128_MD5");
+        vs.e(vsVar, "SSL_RSA_WITH_RC4_128_SHA");
+        vs.e(vsVar, "SSL_RSA_EXPORT_WITH_DES40_CBC_SHA");
+        vs.e(vsVar, "SSL_RSA_WITH_DES_CBC_SHA");
+        e = vs.e(vsVar, "SSL_RSA_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "SSL_DHE_DSS_EXPORT_WITH_DES40_CBC_SHA");
+        vs.e(vsVar, "SSL_DHE_DSS_WITH_DES_CBC_SHA");
+        vs.e(vsVar, "SSL_DHE_DSS_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "SSL_DHE_RSA_EXPORT_WITH_DES40_CBC_SHA");
+        vs.e(vsVar, "SSL_DHE_RSA_WITH_DES_CBC_SHA");
+        vs.e(vsVar, "SSL_DHE_RSA_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "SSL_DH_anon_EXPORT_WITH_RC4_40_MD5");
+        vs.e(vsVar, "SSL_DH_anon_WITH_RC4_128_MD5");
+        vs.e(vsVar, "SSL_DH_anon_EXPORT_WITH_DES40_CBC_SHA");
+        vs.e(vsVar, "SSL_DH_anon_WITH_DES_CBC_SHA");
+        vs.e(vsVar, "SSL_DH_anon_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_KRB5_WITH_DES_CBC_SHA");
+        vs.e(vsVar, "TLS_KRB5_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_KRB5_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_KRB5_WITH_DES_CBC_MD5");
+        vs.e(vsVar, "TLS_KRB5_WITH_3DES_EDE_CBC_MD5");
+        vs.e(vsVar, "TLS_KRB5_WITH_RC4_128_MD5");
+        vs.e(vsVar, "TLS_KRB5_EXPORT_WITH_DES_CBC_40_SHA");
+        vs.e(vsVar, "TLS_KRB5_EXPORT_WITH_RC4_40_SHA");
+        vs.e(vsVar, "TLS_KRB5_EXPORT_WITH_DES_CBC_40_MD5");
+        vs.e(vsVar, "TLS_KRB5_EXPORT_WITH_RC4_40_MD5");
+        f = vs.e(vsVar, "TLS_RSA_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_DH_anon_WITH_AES_128_CBC_SHA");
+        g = vs.e(vsVar, "TLS_RSA_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_DH_anon_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_RSA_WITH_NULL_SHA256");
+        vs.e(vsVar, "TLS_RSA_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_RSA_WITH_AES_256_CBC_SHA256");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_RSA_WITH_CAMELLIA_128_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_CAMELLIA_128_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_CAMELLIA_128_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_AES_256_CBC_SHA256");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_AES_256_CBC_SHA256");
+        vs.e(vsVar, "TLS_DH_anon_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_DH_anon_WITH_AES_256_CBC_SHA256");
+        vs.e(vsVar, "TLS_RSA_WITH_CAMELLIA_256_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_CAMELLIA_256_CBC_SHA");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_CAMELLIA_256_CBC_SHA");
+        vs.e(vsVar, "TLS_PSK_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_PSK_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_PSK_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_PSK_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_RSA_WITH_SEED_CBC_SHA");
+        h = vs.e(vsVar, "TLS_RSA_WITH_AES_128_GCM_SHA256");
+        i = vs.e(vsVar, "TLS_RSA_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_AES_128_GCM_SHA256");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_AES_128_GCM_SHA256");
+        vs.e(vsVar, "TLS_DHE_DSS_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_DH_anon_WITH_AES_128_GCM_SHA256");
+        vs.e(vsVar, "TLS_DH_anon_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_EMPTY_RENEGOTIATION_INFO_SCSV");
+        vs.e(vsVar, "TLS_FALLBACK_SCSV");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_NULL_SHA");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_NULL_SHA");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_NULL_SHA");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDHE_RSA_WITH_NULL_SHA");
+        vs.e(vsVar, "TLS_ECDHE_RSA_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA");
+        j = vs.e(vsVar, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA");
+        k = vs.e(vsVar, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_anon_WITH_NULL_SHA");
+        vs.e(vsVar, "TLS_ECDH_anon_WITH_RC4_128_SHA");
+        vs.e(vsVar, "TLS_ECDH_anon_WITH_3DES_EDE_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_anon_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDH_anon_WITH_AES_256_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_AES_256_CBC_SHA384");
+        vs.e(vsVar, "TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_AES_128_CBC_SHA256");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_AES_256_CBC_SHA384");
+        l = vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256");
+        m = vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_AES_128_GCM_SHA256");
+        vs.e(vsVar, "TLS_ECDH_ECDSA_WITH_AES_256_GCM_SHA384");
+        n = vs.e(vsVar, "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256");
+        o = vs.e(vsVar, "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_AES_128_GCM_SHA256");
+        vs.e(vsVar, "TLS_ECDH_RSA_WITH_AES_256_GCM_SHA384");
+        vs.e(vsVar, "TLS_ECDHE_PSK_WITH_AES_128_CBC_SHA");
+        vs.e(vsVar, "TLS_ECDHE_PSK_WITH_AES_256_CBC_SHA");
+        p = vs.e(vsVar, "TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
+        q = vs.e(vsVar, "TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256");
+        vs.e(vsVar, "TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256");
+        vs.e(vsVar, "TLS_ECDHE_PSK_WITH_CHACHA20_POLY1305_SHA256");
+        r = vs.e(vsVar, "TLS_AES_128_GCM_SHA256");
+        s = vs.e(vsVar, "TLS_AES_256_GCM_SHA384");
+        t = vs.e(vsVar, "TLS_CHACHA20_POLY1305_SHA256");
+        vs.e(vsVar, "TLS_AES_128_CCM_SHA256");
+        vs.e(vsVar, "TLS_AES_128_CCM_8_SHA256");
+    }
+
+    public fe(String str) {
+        this.a = str;
+    }
+
+    public final String toString() {
+        return this.a;
+    }
+}

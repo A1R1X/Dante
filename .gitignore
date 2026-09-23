@@ -1,0 +1,14 @@
+build/
+obj/
+backups/
+debwork/
+Dante.app/
+.DS_Store
+*.o
+*.a
+*.dylib
+*.deb
+dante-bench
+dante-power-test
+screenshot-*.png
+ssh_*.conf

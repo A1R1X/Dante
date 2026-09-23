@@ -1,0 +1,18 @@
+
+
+ 
+#ifndef _SYS_CONTENT_PROTECTION_H_
+#define _SYS_CONTENT_PROTECTION_H_
+
+#ifdef PRIVATE
+
+#define PROTECTION_CLASS_A 1
+#define PROTECTION_CLASS_B 2
+#define PROTECTION_CLASS_C 3
+#define PROTECTION_CLASS_D 4
+#define PROTECTION_CLASS_E 5
+#define PROTECTION_CLASS_F 6
+
+#endif 
+
+#endif 

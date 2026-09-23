@@ -1,0 +1,114 @@
+
+
+#include <mach/message.h>
+#include <kern/host.h>
+#include <kern/processor.h>
+#include <kern/task.h>
+#include <kern/thread.h>
+#include <kern/ipc_host.h>
+#include <kern/ipc_kobject.h>
+#include <kern/clock.h>
+#include <kern/misc_protos.h>
+#include <ipc/ipc_port.h>
+#include <ipc/ipc_space.h>
+
+void
+ipc_clock_init(
+	clock_t		clock)
+{
+	ipc_port_t	port;
+
+	port = ipc_port_alloc_kernel();
+	if (port == IP_NULL)
+		panic("ipc_clock_init");
+	clock->cl_service = port;
+
+	port = ipc_port_alloc_kernel();
+	if (port == IP_NULL)
+		panic("ipc_clock_init");
+	clock->cl_control = port;
+}
+
+void
+ipc_clock_enable(
+	clock_t		clock)
+{
+	ipc_kobject_set(clock->cl_service,
+			(ipc_kobject_t) clock, IKOT_CLOCK);
+	ipc_kobject_set(clock->cl_control,
+			(ipc_kobject_t) clock, IKOT_CLOCK_CTRL);
+}
+
+clock_t
+convert_port_to_clock(
+	ipc_port_t	port)
+{
+	clock_t		clock = CLOCK_NULL;
+
+	if (IP_VALID(port)) {
+		ip_lock(port);
+		if (ip_active(port) &&
+		    ((ip_kotype(port) == IKOT_CLOCK) ||
+		     (ip_kotype(port) == IKOT_CLOCK_CTRL))) {
+			clock = (clock_t) port->ip_kobject;
+		}
+		ip_unlock(port);
+	}
+	return (clock);
+}
+
+clock_t
+convert_port_to_clock_ctrl(
+	ipc_port_t	port)
+{
+	clock_t		clock = CLOCK_NULL;
+
+	if (IP_VALID(port)) {
+		ip_lock(port);
+		if (ip_active(port) &&
+		    (ip_kotype(port) == IKOT_CLOCK_CTRL)) {
+			clock = (clock_t) port->ip_kobject;
+		}
+		ip_unlock(port);
+	}
+	return (clock);
+}
+
+ipc_port_t
+convert_clock_to_port(
+	clock_t		clock)
+{
+	ipc_port_t	port;
+
+	port = ipc_port_make_send(clock->cl_service);
+	return (port);
+}
+
+ipc_port_t
+convert_clock_ctrl_to_port(
+	clock_t		clock)
+{
+	ipc_port_t	port;
+
+	port = ipc_port_make_send(clock->cl_control);
+	return (port);
+}
+
+clock_t
+port_name_to_clock(
+	mach_port_name_t clock_name)
+{
+	clock_t		clock = CLOCK_NULL;
+	ipc_space_t	space;
+	ipc_port_t	port;
+
+	if (clock_name == 0)
+		return (clock);
+	space = current_space();
+	if (ipc_port_translate_send(space, clock_name, &port) != KERN_SUCCESS)
+		return (clock);
+	if (ip_active(port) && (ip_kotype(port) == IKOT_CLOCK))
+		clock = (clock_t) port->ip_kobject;
+	ip_unlock(port);
+	return (clock);
+}
